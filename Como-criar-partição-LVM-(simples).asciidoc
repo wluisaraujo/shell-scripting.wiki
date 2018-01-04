@@ -1,5 +1,5 @@
 
-particionar disco - definindo o sistema de arquivos '8e'
+particionar disco - definindo o sistema de arquivos '8e'++
 $ fdisk /dev/sdb
 
 // criar PV
