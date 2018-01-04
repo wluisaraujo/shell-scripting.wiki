@@ -1,0 +1,30 @@
+
+// particionar disco - definindo o sistema de arquivos '8e'
+$ fdisk /dev/sdb
+
+// criar PV
+$ pvcreate /dev/sdb1
+
+// criar VH
+$ vgcreate VG00 /dev/sdb1
+
+// ciar LV
+$ vcreate -l 100%FREE -n lv_data VG00
+
+// criar FS
+$ mkfs.ext4 -v /dev/VG00/lv_data -L DATA
+
+// criar diretório para mountpoint
+$$ mkdir -v /data
+
+// montar dispositivo
+$ mount /dev/VG00/lv_data /data
+
+// incluir mountpoint no /etc/fstab
+$echo "/dev/VG00/lv_data /data ext4 defaults,nosuid,nodev 1 2" >> /etc/fstab
+
+// Checar configurações (validação para evidência)
+
+date; echo; fdisk -l /dev/sdb; echo; df -hT /data;
+
+
